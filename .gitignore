@@ -1,0 +1,5 @@
+out/
+*.class
+*.jar
+data/poppin-store.txt
+data/poppin.db*

@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"type":"java", "name":"Run Poppin' (TXT)", "request":"launch", "mainClass":"Main", "cwd":"${workspaceFolder}"},
+    {"type":"java", "name":"Run Poppin' (SQLite, perlu JDBC)", "request":"launch", "mainClass":"Main", "args":"--sqlite", "cwd":"${workspaceFolder}"}
+  ]
+}
