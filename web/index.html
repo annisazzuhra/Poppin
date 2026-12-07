@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>poppin' ✳ — Little Things, Big Joy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="magic-cursor-on">
+  <!-- Ambient Pastel Mesh & Mouse Spotlight -->
+  <div id="ambient-bg" aria-hidden="true">
+    <div class="blob blob-pink"></div>
+    <div class="blob blob-lav"></div>
+    <div class="blob blob-mint"></div>
+    <div class="blob blob-yellow"></div>
+    <div id="mouse-spotlight"></div>
+  </div>
+
+  <!-- 60fps Pastel Sparkle & Confetti Particle Layer -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Kawaii Spring Cursor -->
+  <div id="custom-cursor" aria-hidden="true">
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring">
+      <span id="cursor-label"></span>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- App Root -->
+  <div id="app">
+    <!-- LOGIN VIEW -->
+    <section id="login-view" class="view hidden">
+      <div class="login-shell">
+        <div class="login-showcase glass-card" data-tilt-stage>
+          <div class="showcase-top">
+            <span class="pill-badge badge-white">✦ POPPIN' COLLECTIBLES BOUTIQUE</span>
+            <button type="button" class="icon-pill secret-heart-btn" data-cursor="Love ♡" title="A little note">💌</button>
+          </div>
+
+          <div class="showcase-copy">
+            <h1 class="display-title">Little things,<br><span class="gradient-ink">big joy.</span></h1>
+            <p class="showcase-sub">Temukan teman kecil menggemaskan, blind box kejutan, dan plushie selembut awan — dibuat penuh cinta untuk momen bahagiamu.</p>
+          </div>
+
+          <div class="playground-stage" id="login-playground">
+            <div class="floating-mascot m-bunny" data-parallax="18" data-cursor="Boop!">
+              <div class="mascot-bubble">Hi, sweetie! ♡</div>
+              <div class="mascot-slot" data-mascot="Cloud Bunny Plush" data-color="rose"></div>
+            </div>
+            <div class="floating-mascot m-cat" data-parallax="26" data-cursor="Meow!">
+              <div class="mascot-bubble">Matcha time~</div>
+              <div class="mascot-slot" data-mascot="Matcha Cat Figure" data-color="mint"></div>
+            </div>
+            <div class="floating-mascot m-star" data-parallax="14" data-cursor="Sparkle!">
+              <div class="mascot-bubble">Pop! ✦</div>
+              <div class="mascot-slot" data-mascot="Tiny Star Charm" data-color="yellow"></div>
+            </div>
+          </div>
+
+          <div class="showcase-footer">
+            <span>BLIND BOXES</span>
+            <span class="dot">✦</span>
+            <span>PLUSHIES</span>
+            <span class="dot">✦</span>
+            <span>TINY TREASURES</span>
+          </div>
+        </div>
+
+        <div class="login-panel glass-card">
+          <div class="brand-lockup">
+            <span class="brand-mark">poppin' <span class="spin-star">✳</span></span>
+            <span class="db-chip" id="login-db-badge">Local TXT</span>
+          </div>
+
+          <h2 class="panel-heading">Hello, collector!</h2>
+          <p class="panel-sub">Gerakkan mouse untuk menyapa maskot, lalu masuk untuk mulai mengoleksi.</p>
+
+          <form id="login-form" class="cute-form">
+            <div class="field-group">
+              <label for="login-username">Username</label>
+              <input id="login-username" type="text" placeholder="Masukkan username" autocomplete="username" required>
+            </div>
+            <div class="field-group">
+              <label for="login-password">Password</label>
+              <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-pink btn-lg magnetic-btn" data-cursor="Pop In!">
+              <span>Let's pop!</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN SHELL VIEW -->
+    <section id="shell-view" class="view hidden">
+      <header class="top-nav glass-card">
+        <div class="nav-left">
+          <button type="button" class="brand-btn magnetic-btn" id="nav-home-btn" data-cursor="Home">
+            <span class="brand-mark-sm">poppin' <span class="spin-star">✳</span></span>
+          </button>
+          <nav id="main-nav-links" class="nav-pills"></nav>
+        </div>
+
+        <div class="nav-right">
+          <button type="button" id="toggle-magic-btn" class="tool-pill active magnetic-btn" data-cursor="Magic" title="Efek kursor & partikel mouse">
+            <span>✨</span><span class="hide-sm">Magic</span>
+          </button>
+          <button type="button" id="toggle-sfx-btn" class="tool-pill active magnetic-btn" data-cursor="Sound" title="Suara pop imut">
+            <span>🔊</span><span class="hide-sm">SFX</span>
+          </button>
+          <button type="button" id="love-note-btn" class="tool-pill secret-heart-btn magnetic-btn" data-cursor="Love ♡" title="Secret Love Note">
+            <span>💌</span>
+          </button>
+
+          <button type="button" id="bag-open-btn" class="bag-pill magnetic-btn hidden" data-cursor="Bag">
+            <span class="bag-icon">🛍️</span>
+            <span>Bag</span>
+            <span id="nav-bag-count" class="bag-badge">0</span>
+          </button>
+
+          <div class="user-pill">
+            <div class="user-avatar" id="user-avatar">P</div>
+            <div class="user-meta">
+              <strong id="user-name">Poppin' Friend</strong>
+              <span id="user-role">Pelanggan</span>
+            </div>
+            <button type="button" id="logout-btn" class="logout-icon-btn magnetic-btn" data-cursor="Bye!" title="Keluar">↗</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="page-content" class="page-container">
+        <!-- CUSTOMER: CATALOG -->
+        <div id="tab-catalog" class="tab-pane hidden">
+          <div class="hero-banner glass-card">
+            <div class="hero-copy">
+              <span class="pill-badge badge-pink">✦ THE LITTLE JOY CLUB</span>
+              <h1 class="hero-title">Collect a little <span class="gradient-ink">happiness.</span></h1>
+              <p class="hero-desc">Setiap kotak kecil menyimpan senyum baru. Arahkan mouse ke kartu untuk melihat kilau hologram dan sapa maskot imutnya!</p>
+              <div class="hero-actions">
+                <button type="button" id="hero-explore-btn" class="btn btn-pink magnetic-btn" data-cursor="Browse!">Explore Koleksi ↓</button>
+                <button type="button" id="mystery-shake-btn" class="btn btn-yellow magnetic-btn" data-cursor="Shake!">🎁 Mystery Box Pop!</button>
+              </div>
+            </div>
+
+            <div class="hero-interactive-stage" id="hero-stage">
+              <div class="mystery-box-card" id="mystery-box-widget" data-cursor="Click to Shake!">
+                <div class="mystery-glow"></div>
+                <div class="mystery-lid">🎀</div>
+                <div class="mystery-cube">
+                  <span class="q-mark">?</span>
+                </div>
+                <div class="mystery-caption">Klik atau goyangkan untuk kejutan!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="catalog-toolbar glass-card" id="catalog-toolbar">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input id="catalog-search" type="search" placeholder="Cari Hirono, Labubu, Plushie, Charm...">
+            </div>
+
+            <div class="category-pills" id="category-pills">
+              <button type="button" class="cat-pill active" data-cat="All">All</button>
+              <button type="button" class="cat-pill" data-cat="Blind Box">Blind Box</button>
+              <button type="button" class="cat-pill" data-cat="Plushie">Plushie</button>
+              <button type="button" class="cat-pill" data-cat="Figures">Figures</button>
+              <button type="button" class="cat-pill" data-cat="Accessories">Accessories</button>
+            </div>
+
+            <div class="toolbar-right">
+              <button type="button" id="wishlist-filter-btn" class="cat-pill wish-filter" data-cursor="Favorites">
+                ♡ Wishlist <span id="wishlist-count">0</span>
+              </button>
+              <select id="catalog-sort" class="cute-select" aria-label="Urutkan produk">
+                <option value="featured">Urutkan: Pilihan</option>
+                <option value="price-asc">Harga: Termurah</option>
+                <option value="price-desc">Harga: Termahal</option>
+                <option value="stock-desc">Stok Terbanyak</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <span id="catalog-count-label">12 little treasures found</span>
+            <span class="hint-tip">Tip: Gerakkan mouse di atas kartu untuk efek 3D foil & tatapan maskot ✨</span>
+          </div>
+
+          <div id="product-grid" class="product-grid"></div>
+        </div>
+
+        <!-- CUSTOMER: ORDERS -->
+        <div id="tab-orders" class="tab-pane hidden">
+          <div class="section-head">
+            <div>
+              <h1 class="section-title">Your Orders</h1>
+              <p class="section-sub">Pantau status pesananmu dan cetak invoice imut setelah disetujui admin.</p>
+            </div>
+            <button type="button" id="orders-back-shop-btn" class="btn btn-lav magnetic-btn">← Kembali Belanja</button>
+          </div>
+          <div id="customer-orders-list" class="orders-list"></div>
+        </div>
+
+        <!-- ADMIN: OVERVIEW -->
+        <div id="tab-admin-overview" class="tab-pane hidden">
+          <div class="section-head">
+            <div>
+              <h1 class="section-title">Hello, shopkeeper! 🌸</h1>
+              <p class="section-sub">Kelola koleksi kecil penuh kebahagiaan dan proses pesanan pelanggan.</p>
+            </div>
+            <span class="pill-badge badge-mint" id="admin-db-pill">Local TXT</span>
+          </div>
+
+          <div class="stats-grid" id="admin-stats-grid"></div>
+
+          <div class="glass-card admin-quick-box">
+            <h3>Shopkeeper Quick Tools</h3>
+            <p>Tambah produk pastel baru, perbarui stok, atau setujui transaksi yang menunggu.</p>
+            <div class="quick-actions-row">
+              <button type="button" id="admin-quick-add" class="btn btn-pink magnetic-btn">+ Tambah Produk</button>
+              <button type="button" id="admin-quick-products" class="btn btn-lav magnetic-btn">Kelola Koleksi</button>
+              <button type="button" id="admin-quick-orders" class="btn btn-blue magnetic-btn">Transaksi Masuk</button>
+              <a href="/api/admin/export" class="btn btn-mint magnetic-btn" download="barang.txt">Ekspor TXT ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN: PRODUCTS -->
+        <div id="tab-admin-products" class="tab-pane hidden">
+          <div class="section-head">
+            <div>
+              <h1 class="section-title">Manage Collectibles</h1>
+              <p class="section-sub">Tambah, edit dengan preview maskot live, atau ekspor katalog ke TXT.</p>
+            </div>
+            <div class="head-actions">
+              <a href="/api/admin/export" class="btn btn-mint magnetic-btn" download="barang.txt">Ekspor TXT ↓</a>
+              <button type="button" id="admin-add-product-btn" class="btn btn-pink magnetic-btn">+ Tambah Produk</button>
+            </div>
+          </div>
+
+          <div class="glass-card table-card">
+            <table class="cute-table">
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th>Kategori</th>
+                  <th>Harga</th>
+                  <th>Stok</th>
+                  <th>Warna</th>
+                  <th class="text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ADMIN: ORDERS -->
+        <div id="tab-admin-orders" class="tab-pane hidden">
+          <div class="section-head">
+            <div>
+              <h1 class="section-title">Incoming Orders</h1>
+              <p class="section-sub">Terima transaksi pelanggan untuk menerbitkan invoice resmi Poppin'.</p>
+            </div>
+            <div class="category-pills" id="admin-order-filters">
+              <button type="button" class="cat-pill active" data-filter="all">Semua</button>
+              <button type="button" class="cat-pill" data-filter="pending">Menunggu</button>
+              <button type="button" class="cat-pill" data-filter="done">Selesai</button>
+            </div>
+          </div>
+
+          <div id="admin-orders-list" class="orders-list"></div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- SLIDE-OVER BAG DRAWER -->
+  <div id="drawer-backdrop" class="backdrop hidden"></div>
+  <aside id="bag-drawer" class="bag-drawer glass-card" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2>Your Little Bag 🛍️</h2>
+        <p>Siap dibawa pulang hari ini</p>
+      </div>
+      <button type="button" id="bag-close-btn" class="icon-close-btn magnetic-btn" data-cursor="Close">✕</button>
+    </div>
+
+    <div id="bag-items-container" class="drawer-body"></div>
+
+    <div id="bag-drawer-footer" class="drawer-footer">
+      <div class="bag-summary-row">
+        <span>Total Kebahagiaan</span>
+        <strong id="bag-total-price">Rp 0</strong>
+      </div>
+      <button type="button" id="bag-checkout-btn" class="btn btn-pink btn-lg magnetic-btn" data-cursor="Checkout!">
+        <span>Checkout Sekarang</span>
+        <span>→</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- UNIVERSAL MODAL CONTAINER -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="modal-box" class="modal-box glass-card" role="dialog" aria-modal="true">
+      <button type="button" id="modal-close-btn" class="icon-close-btn modal-x magnetic-btn" data-cursor="Close">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="/mascots.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
