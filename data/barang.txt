@@ -1,0 +1,13 @@
+# id|nama|kategori|harga|stok|deskripsi|warna
+P001|Hirono Little Mischief|Blind Box|189000|12|A tiny friend with a big personality.|lavender
+P002|Sonny Angel Animal Series|Blind Box|165000|15|A little surprise from the animal kingdom.|pink
+P003|Smiski Living Series|Blind Box|159000|10|A mysterious little buddy for your room.|green
+P004|Labubu Exciting Macaron|Blind Box|259000|8|Fluffy ears, cheeky smile, sweet colors.|mint
+P005|Cloud Bunny Plush|Plushie|129000|20|Soft and squishy, made for cozy days.|blue
+P006|Berry Bear Plush|Plushie|119000|14|A sweet little bear to keep you company.|pink
+P007|Tiny Star Charm|Accessories|39000|30|A pocket-sized pop of sunshine.|yellow
+P008|Cherry Bow Keychain|Accessories|49000|24|A playful finishing touch for your bag.|rose
+P009|Little Moon Figure|Figures|99000|16|A sleepy friend for your display shelf.|lavender
+P010|Matcha Cat Figure|Figures|89000|18|A tiny green kitty with a calm mood.|green
+P011|Dreamy Duck Plush|Plushie|109000|11|A little duck with a lot of charm.|yellow
+P012|Pastel Pocket Charm|Accessories|45000|25|Colorful beads for your everyday essentials.|mint
